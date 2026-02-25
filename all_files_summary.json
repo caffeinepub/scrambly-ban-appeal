@@ -1,0 +1,16 @@
+{
+  "backend/main.mo": "Motoko actor that stores ban appeals (text + timestamp) in a list, with a `submitAppeal` function (minimum 5 chars) and a `getAll` query to retrieve all appeals.",
+  "feature_evidence.json": "Feature evidence report mapping two features—POSTing appeal data to an external URL and displaying a 4th 'search access' warning—to BanAppeal.tsx with high confidence.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries of each frontend source file for build planning reference.",
+  "frontend/index.css": "Base Tailwind CSS file defining OKLCH-based light and dark CSS custom properties for the app's color system.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Scrambly Ban Appeal' that mounts the React app via main.tsx.",
+  "frontend/src/App.tsx": "Root React component that renders the BanAppeal page alongside the Sonner toast provider.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an authenticated or anonymous ICP backend actor using React Query, invalidating dependent queries when the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity authentication hook and provider that manages AuthClient lifecycle, login/logout, and exposes identity state via React context.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all appeals (`useGetAllAppeals`) and submitting a new appeal (`useSubmitAppeal`) via the backend actor.",
+  "frontend/src/index.css": "Global stylesheet importing Bebas Neue/Inter fonts, defining a dark crimson OKLCH color palette, and providing all `.appeal-*` CSS classes for the ban appeal page layout, animations, and the green-accented search access warning.",
+  "frontend/src/main.tsx": "React app entry point that wraps the app with QueryClientProvider and InternetIdentityProvider before rendering into the DOM.",
+  "frontend/src/pages/BanAppeal.tsx": "Full-page ban appeal component featuring a Sonic crying background, appeal textarea with validation, submission to the backend, a POST to an external URL on success, and a conditionally rendered 4th warning about search access.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the frontend, extending the theme with custom fonts (Bebas Neue, Inter), OKLCH-based color tokens, border radius, accordion animations, and plugins for typography, container queries, and animate.",
+  "project_state.json": "Project state descriptor for 'Scrambly Ban Appeal' tracking existing features (ban appeal form, Sonic-crying background, dramatic theme, external URL submission, post-submit warning message) and pending new feature requests (backend appeal storage, external URL integration)."
+}

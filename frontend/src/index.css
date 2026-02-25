@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Core palette — deep crimson/dark theme */
+    --background: 0.12 0.02 20;
+    --foreground: 0.96 0.01 60;
+
+    --card: 0.16 0.025 20;
+    --card-foreground: 0.96 0.01 60;
+
+    --popover: 0.18 0.025 20;
+    --popover-foreground: 0.96 0.01 60;
+
+    --primary: 0.62 0.22 25;
+    --primary-foreground: 0.98 0.005 60;
+
+    --secondary: 0.22 0.03 20;
+    --secondary-foreground: 0.85 0.01 60;
+
+    --muted: 0.20 0.02 20;
+    --muted-foreground: 0.60 0.01 60;
+
+    --accent: 0.72 0.18 30;
+    --accent-foreground: 0.98 0.005 60;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0.005 60;
+
+    --border: 0.28 0.03 20;
+    --input: 0.22 0.03 20;
+    --ring: 0.62 0.22 25;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.14 0.02 20;
+    --sidebar-foreground: 0.96 0.01 60;
+    --sidebar-primary: 0.62 0.22 25;
+    --sidebar-primary-foreground: 0.98 0.005 60;
+    --sidebar-accent: 0.20 0.02 20;
+    --sidebar-accent-foreground: 0.85 0.01 60;
+    --sidebar-border: 0.28 0.03 20;
+    --sidebar-ring: 0.62 0.22 25;
+  }
+
+  .dark {
+    --background: 0.10 0.02 20;
+    --foreground: 0.96 0.01 60;
+    --card: 0.14 0.025 20;
+    --card-foreground: 0.96 0.01 60;
+    --popover: 0.16 0.025 20;
+    --popover-foreground: 0.96 0.01 60;
+    --primary: 0.65 0.22 25;
+    --primary-foreground: 0.98 0.005 60;
+    --secondary: 0.20 0.03 20;
+    --secondary-foreground: 0.85 0.01 60;
+    --muted: 0.18 0.02 20;
+    --muted-foreground: 0.58 0.01 60;
+    --accent: 0.72 0.18 30;
+    --accent-foreground: 0.98 0.005 60;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0.005 60;
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 10%;
+    --ring: 0.62 0.22 25;
+    --sidebar: 0.12 0.02 20;
+    --sidebar-foreground: 0.96 0.01 60;
+    --sidebar-primary: 0.65 0.22 25;
+    --sidebar-primary-foreground: 0.98 0.005 60;
+    --sidebar-accent: 0.18 0.02 20;
+    --sidebar-accent-foreground: 0.85 0.01 60;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.62 0.22 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* ─── Ban Appeal Layout ─────────────────────────────────────────── */
+
+.appeal-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.appeal-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transform: scale(1.04);
+  filter: blur(1px);
+}
+
+.appeal-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(8, 2, 2, 0.82) 0%,
+    rgba(30, 5, 5, 0.78) 50%,
+    rgba(8, 2, 2, 0.88) 100%
+  );
+  z-index: 1;
+}
+
+.appeal-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─── Header ────────────────────────────────────────────────────── */
+
+.appeal-header {
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  background: rgba(10, 2, 2, 0.45);
+}
+
+.appeal-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.appeal-logo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: oklch(0.62 0.22 25);
+}
+
+.appeal-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: oklch(0.96 0.01 60);
+  text-transform: uppercase;
+}
+
+/* ─── Main ──────────────────────────────────────────────────────── */
+
+.appeal-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.appeal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(180, 30, 30, 0.25);
+  border: 1px solid rgba(220, 60, 60, 0.35);
+  color: oklch(0.78 0.18 25);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.appeal-badge-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.appeal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: 0.06em;
+  color: oklch(0.97 0.01 60);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 24px rgba(200, 30, 30, 0.45);
+}
+
+.appeal-subtitle {
+  font-size: 0.95rem;
+  color: oklch(0.70 0.01 60);
+  text-align: center;
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
+}
+
+/* ─── Card ──────────────────────────────────────────────────────── */
+
+.appeal-card {
+  width: 100%;
+  background: rgba(18, 5, 5, 0.72) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 1.25rem !important;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(200, 40, 40, 0.12);
+}
+
+.appeal-card-header {
+  padding-bottom: 0.5rem;
+}
+
+.appeal-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: oklch(0.96 0.01 60) !important;
+}
+
+.appeal-card-desc {
+  color: oklch(0.62 0.01 60) !important;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* ─── Form ──────────────────────────────────────────────────────── */
+
+.appeal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.appeal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.appeal-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(0.72 0.01 60);
+}
+
+.appeal-textarea {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: oklch(0.94 0.01 60) !important;
+  border-radius: 0.75rem !important;
+  resize: vertical;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+
+.appeal-textarea:focus {
+  border-color: rgba(200, 50, 50, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(200, 50, 50, 0.12) !important;
+  outline: none;
+}
+
+.appeal-textarea::placeholder {
+  color: oklch(0.42 0.01 60);
+}
+
+.appeal-field-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 1.2rem;
+}
+
+.appeal-error {
+  font-size: 0.78rem;
+  color: oklch(0.68 0.2 25);
+}
+
+.appeal-char-count {
+  font-size: 0.75rem;
+  color: oklch(0.48 0.01 60);
+  margin-left: auto;
+}
+
+.appeal-char-warn {
+  color: oklch(0.72 0.18 50);
+}
+
+.appeal-submit-btn {
+  background: oklch(0.58 0.22 25) !important;
+  color: oklch(0.98 0.005 60) !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  border-radius: 0.75rem !important;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.2s, transform 0.1s;
+  border: none !important;
+}
+
+.appeal-submit-btn:hover:not(:disabled) {
+  background: oklch(0.64 0.22 25) !important;
+  transform: translateY(-1px);
+}
+
+.appeal-submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.appeal-btn-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.appeal-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: oklch(0.98 0.005 60);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Success State ─────────────────────────────────────────────── */
+
+.appeal-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.appeal-success-icon {
+  width: 3rem;
+  height: 3rem;
+  color: oklch(0.68 0.18 145);
+  margin-bottom: 0.25rem;
+}
+
+.appeal-success-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: oklch(0.96 0.01 60);
+}
+
+.appeal-success-body {
+  font-size: 0.875rem;
+  color: oklch(0.62 0.01 60);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.appeal-reset-btn {
+  margin-top: 0.5rem;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: oklch(0.72 0.01 60) !important;
+  background: transparent !important;
+  font-size: 0.82rem;
+  border-radius: 0.6rem !important;
+}
+
+.appeal-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: oklch(0.88 0.01 60) !important;
+}
+
+/* ─── Warning #4 — Search Access ────────────────────────────────── */
+
+.appeal-warning-4 {
+  margin-top: 1.75rem;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(10, 20, 10, 0.72);
+  border: 1px solid rgba(80, 200, 80, 0.28);
+  border-left: 4px solid oklch(0.62 0.22 145);
+  border-radius: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(60, 180, 60, 0.1);
+  animation: warning4-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes warning4-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.appeal-warning-4-icon-wrap {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(60, 180, 60, 0.15);
+  border: 1px solid rgba(80, 200, 80, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.appeal-warning-4-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: oklch(0.72 0.22 145);
+}
+
+.appeal-warning-4-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.appeal-warning-4-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: oklch(0.82 0.18 145);
+  text-transform: uppercase;
+}
+
+.appeal-warning-4-text {
+  font-size: 0.875rem;
+  color: oklch(0.78 0.08 145);
+  line-height: 1.55;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────── */
+
+.appeal-footer {
+  padding: 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  background: rgba(8, 2, 2, 0.4);
+}
+
+.appeal-footer-text {
+  font-size: 0.75rem;
+  color: oklch(0.40 0.01 60);
+}
+
+.appeal-footer-credit {
+  font-size: 0.75rem;
+  color: oklch(0.40 0.01 60);
+}
+
+.appeal-heart {
+  color: oklch(0.62 0.22 25);
+}
+
+.appeal-footer-link {
+  color: oklch(0.58 0.12 25);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.appeal-footer-link:hover {
+  color: oklch(0.72 0.18 25);
+  text-decoration: underline;
+}

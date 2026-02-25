@@ -1,0 +1,41 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-when-a-ban-appeal-is-successfully-submitted-send-the-appeal-data-to-https-commercial-indigo-r5e-draft-caffeine-xyz-via-a-post-or-get-request-from-the-frontend",
+      "featureTitle": "When a ban appeal is successfully submitted, send the appeal data to https://commercial-indigo-r5e-draft.caffeine.xyz/ via a POST or GET request from the frontend.",
+      "files": [
+        "frontend/src/pages/BanAppeal.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-the-appeal-is-submitted-and-the-external-url-is-called-display-a-4th-warning-message-on-the-ban-appeal-page-that-reads-you-have-earned-search-access-be-careful-what-you-search-for-from-now-on-this-warning-should-be-styled-consistently-with-the-existing-dramatic-somber-theme-of-the-page",
+      "featureTitle": "After the appeal is submitted and the external URL is called, display a 4th warning message on the ban appeal page that reads: 'You have earned search access. Be careful what you search for from now on.' This warning should be styled consistently with the existing dramatic, somber theme of the page.",
+      "files": [
+        "frontend/src/pages/BanAppeal.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

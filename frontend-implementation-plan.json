@@ -1,0 +1,39 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Send appeal to external URL and show 4th warning with search access message",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Send appeal data to external URL after successful submission",
+      "acceptanceCriteria": [
+        "After the user submits the appeal form and it succeeds, a request is made to https://commercial-indigo-r5e-draft.caffeine.xyz/ containing the appeal content.",
+        "The request is fired after successful backend submission."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BanAppeal.tsx",
+          "operation": "modify",
+          "description": "After the submitAppeal mutation succeeds, make a POST request to https://commercial-indigo-r5e-draft.caffeine.xyz/ with the appeal text in the request body. Use the fetch API to send the appeal data. Ensure this occurs in the onSuccess callback of the useSubmitAppeal mutation and does not block the success toast or UI update."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Display 4th warning message about search access after successful appeal submission",
+      "acceptanceCriteria": [
+        "A 4th warning block appears on the page after successful appeal submission.",
+        "The warning text reads: 'You have earned search access. Be careful what you search for from now on.'",
+        "The warning is styled with the existing dark crimson / dramatic visual theme (matching appeal-* CSS classes and overall page aesthetic).",
+        "The warning is only shown after a successful submission, not before."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BanAppeal.tsx",
+          "operation": "modify",
+          "description": "Add state to track whether the appeal has been successfully submitted. After the submitAppeal mutation succeeds, set this state to true. Conditionally render a 4th warning block below the existing three warnings when the state is true. The warning should display the text: 'You have earned search access. Be careful what you search for from now on.' Style it using the existing appeal-warning and appeal-text classes to match the dark crimson theme and dramatic aesthetic of the page. Ensure the warning only appears after a successful submission, not before."
+        }
+      ]
+    }
+  ]
+}

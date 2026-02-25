@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Root application component that renders the BanAppeal page and mounts the Sonner toast provider.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all appeals (`useGetAllAppeals`) and submitting a new appeal (`useSubmitAppeal`) via the backend actor.",
+  "frontend/src/pages/BanAppeal.tsx": "Full-page Scrambly ban appeal component with Sonic crying background, dark overlay, dramatic header, appeal textarea form with character count/validation, loading/success states, a POST request to the external URL on successful submission, a conditionally rendered 4th warning about search access after submission, and footer attribution.",
+  "frontend/src/index.css": "Global styles with OKLCH dark crimson color palette, Bebas Neue + Inter fonts, all `.appeal-*` CSS classes for the ban appeal page layout, card, form, animations, and the new `.appeal-warning-4` styles for the green-accented search access warning block.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Bebas Neue display font and Inter sans-serif, matching the dramatic ban appeal design system."
+}

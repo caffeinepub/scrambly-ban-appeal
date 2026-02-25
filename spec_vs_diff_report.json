@@ -1,0 +1,15 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T07:37:19.453Z",
+  "summary": "Both REQ-5 and REQ-6 appear to be implemented in the diff. The frontend sends a POST request to the external URL after successful backend submission, and a 4th warning block is conditionally rendered after submission with appropriate styling. No missing requirements or hallucinated features were detected.",
+  "missing_requirements": [],
+  "hallucinated_features": [],
+  "confidence": 0.92,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/index.css",
+    "frontend/src/pages/BanAppeal.tsx",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T07:37:19.456Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-5",
+        "summary": "When a ban appeal is successfully submitted, send the appeal data to https://commercial-indigo-r5e-draft.caffeine.xyz/ via a POST or GET request from the frontend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/BanAppeal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/BanAppeal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "After the appeal is submitted and the external URL is called, display a 4th warning message on the ban appeal page that reads: 'You have earned search access. Be careful what you search for from now on.' This warning should be styled consistently with the existing dramatic, somber theme of the page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/BanAppeal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/BanAppeal.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/index.css",
+    "frontend/src/pages/BanAppeal.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

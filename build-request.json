@@ -1,0 +1,59 @@
+{
+  "kind": "build_request",
+  "title": "Send appeal to external URL and show 4th warning with search access message",
+  "projectName": "Scrambly Ban Appeal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "text": "When a ban appeal is successfully submitted, send the appeal data to https://commercial-indigo-r5e-draft.caffeine.xyz/ via a POST or GET request from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "When the appeal is sent to https://commercial-indigo-r5e-draft.caffeine.xyz/"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After the user submits the appeal form and it succeeds, a request is made to https://commercial-indigo-r5e-draft.caffeine.xyz/ containing the appeal content.",
+        "The request is fired after successful backend submission."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "After the appeal is submitted and the external URL is called, display a 4th warning message on the ban appeal page that reads: 'You have earned search access. Be careful what you search for from now on.' This warning should be styled consistently with the existing dramatic, somber theme of the page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "create a 4th warning saying you earned search access be carefully for what you search for now on and then"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 4th warning block appears on the page after successful appeal submission.",
+        "The warning text reads: 'You have earned search access. Be careful what you search for from now on.'",
+        "The warning is styled with the existing dark crimson / dramatic visual theme (matching appeal-* CSS classes and overall page aesthetic).",
+        "The warning is only shown after a successful submission, not before."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui.",
+    "The 4th warning must only appear after a successful appeal submission.",
+    "Preserve all existing warnings and visual theme elements on the ban appeal page."
+  ],
+  "nonGoals": [
+    "Changing the Sonic crying background image.",
+    "Modifying the existing 3 warnings on the page.",
+    "Adding backend logic to store or forward appeals to the external URL (frontend handles the external call).",
+    "Authentication or login flows."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

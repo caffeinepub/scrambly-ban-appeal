@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A ban appeal page for 'Scrambly' where banned users can submit an appeal. The background image is Sonic crying.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-ban-appeal-page-that-banned-users-are-directed-to-featuring-a-form-where-they-can-type-and-submit-their-appeal-message",
+      "title": "Create a ban appeal page that banned users are directed to, featuring a form where they can type and submit their appeal message.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-generated-sonic-crying-background-image-sonic-crying-dim-1920x1080-png-as-the-full-page-background-of-the-ban-appeal-page",
+      "title": "Use the generated Sonic-crying background image (sonic-crying.dim_1920x1080.png) as the full-page background of the ban appeal page.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-dramatic-emotional-visual-theme-to-the-ban-appeal-page-dark-overlay-on-the-background-bold-and-somber-typography-and-a-semi-transparent-appeal-form-card-creating-a-cohesive-you-ve-been-banned-atmosphere-enforce-this-style-consistently-across-all-elements",
+      "title": "Apply a dramatic, emotional visual theme to the ban appeal page — dark overlay on the background, bold and somber typography, and a semi-transparent appeal form card — creating a cohesive 'you've been banned' atmosphere. Enforce this style consistently across all elements.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-a-ban-appeal-is-successfully-submitted-send-the-appeal-data-to-https-commercial-indigo-r5e-draft-caffeine-xyz-via-a-post-or-get-request-from-the-frontend",
+      "title": "When a ban appeal is successfully submitted, send the appeal data to https://commercial-indigo-r5e-draft.caffeine.xyz/ via a POST or GET request from the frontend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-appeal-is-submitted-and-the-external-url-is-called-display-a-4th-warning-message-on-the-ban-appeal-page-that-reads-you-have-earned-search-access-be-careful-what-you-search-for-from-now-on-this-warning-should-be-styled-consistently-with-the-existing-dramatic-somber-theme-of-the-page",
+      "title": "After the appeal is submitted and the external URL is called, display a 4th warning message on the ban appeal page that reads: 'You have earned search access. Be careful what you search for from now on.' This warning should be styled consistently with the existing dramatic, somber theme of the page.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-2",
+      "summary": "Store submitted ban appeals in the backend, recording the appeal text and a timestamp.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "After a ban appeal is submitted, send the appeal to https://commercial-indigo-r5e-draft.caffeine.xyz/ and display a 4th warning message saying the user has earned search access and to be careful what they search for.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Scrambly Ban Appeal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
